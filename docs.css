@@ -86,7 +86,7 @@ code, pre { font-family: var(--ns-font-mono); font-size: 13px; }
 }
 .topbar__inner {
   display: grid;
-  grid-template-columns: 280px 1fr auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 24px;
   height: 64px;
@@ -211,7 +211,7 @@ code, pre { font-family: var(--ns-font-mono); font-size: 13px; }
 /* ────────────────────────────────────────────────  LAYOUT  ──────────────────────────────────────────────── */
 .layout {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 260px;
+  grid-template-columns: minmax(0, 1fr) 260px;
   gap: 0;
   max-width: 1680px;
   margin: 0 auto;
@@ -853,9 +853,9 @@ code, pre { font-family: var(--ns-font-mono); font-size: 13px; }
 
 /* ────────────────────────────────────────────────  RESPONSIVE  ──────────────────────────────────────────────── */
 @media (max-width: 1240px) {
-  .layout { grid-template-columns: 240px minmax(0, 1fr); }
+  .layout { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
-  .topbar__inner { grid-template-columns: 240px 1fr auto; }
+  .topbar__inner { grid-template-columns: auto 1fr auto; }
 }
 @media (max-width: 920px) {
   .layout { grid-template-columns: 1fr; padding: 0 20px; }

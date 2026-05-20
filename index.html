@@ -16,49 +16,7 @@
       <span class="topbar__brand-sub">API Documentation</span>
     </a>
 
-    <nav class="topbar__nav" aria-label="Primary">
-      <a href="#" class="topbar__nav-link">Documentation</a>
-      <a href="#" class="topbar__nav-link">Nexo</a>
-      <a href="#" class="topbar__nav-link">Nimbus</a>
-      <a href="#" class="topbar__nav-link">Blog</a>
-    </nav>
-
     <div class="topbar__tools">
-      <div class="search">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input type="search" placeholder="Search docs" aria-label="Search docs" />
-        <kbd>⌘K</kbd>
-      </div>
-
-      <button class="version" id="versionBtn" aria-haspopup="listbox" aria-expanded="false">
-        <span class="version__dot"></span>
-        <span class="version__label">Unstable</span>
-        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <ul class="version__menu" id="versionMenu" role="listbox">
-        <li role="option" aria-selected="true" data-version="unstable">
-          <span class="version__dot"></span>
-          <div>
-            <strong>Unstable</strong>
-            <em>Experimental — may change</em>
-          </div>
-        </li>
-        <li role="option" data-version="2025-03">
-          <span class="version__dot version__dot--stable"></span>
-          <div>
-            <strong>2025-03</strong>
-            <em>Latest stable</em>
-          </div>
-        </li>
-        <li role="option" data-version="v1">
-          <span class="version__dot version__dot--legacy"></span>
-          <div>
-            <strong>v1</strong>
-            <em>Legacy</em>
-          </div>
-        </li>
-      </ul>
-
       <a class="iconlink" href="#" aria-label="GitHub">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.83-2.33 4.68-4.56 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.59.69.49A10 10 0 0 0 12 2Z"/></svg>
       </a>
@@ -68,71 +26,6 @@
 
 <!-- ────────────────────────────────────────────────  LAYOUT  ──────────────────────────────────────────────── -->
 <div class="layout">
-
-  <!-- ──────────────  LEFT NAV  ────────────── -->
-  <aside class="sidenav" aria-label="Documentation navigation">
-    <div class="sidenav__inner">
-
-      <div class="sidenav__group">
-        <div class="sidenav__group-title">Introduction</div>
-        <ul>
-          <li><a href="#">Getting Started</a></li>
-          <li><a href="#">Versioning</a></li>
-          <li><a href="#">Authentication</a></li>
-        </ul>
-      </div>
-
-      <div class="sidenav__group">
-        <div class="sidenav__group-title sidenav__group-title--expandable" data-toggle="resources">
-          <svg viewBox="0 0 12 12" width="10" height="10"><path d="m4 2.5 3.5 3.5L4 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="chev"/></svg>
-          API Resources
-        </div>
-        <ul id="resources" class="sidenav__sublist sidenav__sublist--open">
-          <li><a href="#">Abandoned Checkout</a></li>
-          <li><a href="#">Billing</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Business Rules</a></li>
-          <li><a href="#">Cart</a></li>
-          <li><a href="#">Category</a></li>
-          <li><a href="#">Checkout</a></li>
-          <li><a href="#">Checkout SDK</a></li>
-          <li><a href="#">Coupons</a></li>
-          <li><a href="#">Customer</a></li>
-          <li><a href="#">Discount</a></li>
-          <li><a href="#">Disputes</a></li>
-          <li><a href="#">Draft Order</a></li>
-          <li><a href="#">Email Templates</a></li>
-          <li><a href="#">Fulfillment Order</a></li>
-          <li><a href="#">Kit</a></li>
-          <li><a href="#">Location</a></li>
-          <li><a href="#">Metafields</a></li>
-          <li><a href="#">Order</a></li>
-          <li><a href="#">Pages</a></li>
-          <li><a href="#">Payment Option</a></li>
-          <li><a href="#">Payment Provider</a></li>
-          <li><a href="#">Product</a></li>
-          <li><a href="#">Product Image</a></li>
-          <li><a href="#">Product Variant</a></li>
-          <li><a href="#">Scripts</a></li>
-          <li><a href="#">Shipping Carrier</a></li>
-          <li><a href="#">Store</a></li>
-          <li><a href="#">Transaction</a></li>
-          <li><a href="#" class="is-current" aria-current="page">URL Redirects <span class="badge badge--new">New</span></a></li>
-          <li><a href="#">Webhook</a></li>
-        </ul>
-      </div>
-
-      <div class="sidenav__group">
-        <ul>
-          <li><a href="#">Guides</a></li>
-          <li><a href="#">Utils</a></li>
-          <li><a href="#">Create Your Application</a></li>
-          <li><a href="#">CHANGELOG</a></li>
-        </ul>
-      </div>
-
-    </div>
-  </aside>
 
   <!-- ──────────────  MAIN  ────────────── -->
   <main class="main">
@@ -158,16 +51,6 @@
       301 redirects available in your store's admin under <em>Preferences → Advanced → SEO Redirects</em>.
     </p>
 
-    <!-- Unstable banner -->
-    <aside class="callout callout--unstable" role="note">
-      <div class="callout__icon">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3 2.5 20h19L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1" fill="currentColor"/></svg>
-      </div>
-      <div>
-        <div class="callout__title">This endpoint is <span class="serif">unstable</span></div>
-        <p>The response shape and base URL may change before this resource reaches a stable version. Pin to <code>unstable</code> only for prototyping — don't ship production integrations against it.</p>
-      </div>
-    </aside>
 
     <!-- Base URL card -->
     <div class="base-url">
