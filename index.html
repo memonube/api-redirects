@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>URL Redirects · Nuvemshop API</title>
+<link rel="stylesheet" href="docs.css" />
+</head>
+<body>
+
+<!-- ────────────────────────────────────────────────  TOP BAR  ──────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__brand" href="#">
+      <img src="assets/logo-nuvemshop.svg" alt="Nuvemshop" />
+      <span class="topbar__brand-sub">API Documentation</span>
+    </a>
+
+    <nav class="topbar__nav" aria-label="Primary">
+      <a href="#" class="topbar__nav-link">Documentation</a>
+      <a href="#" class="topbar__nav-link">Nexo</a>
+      <a href="#" class="topbar__nav-link">Nimbus</a>
+      <a href="#" class="topbar__nav-link">Blog</a>
+    </nav>
+
+    <div class="topbar__tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" placeholder="Search docs" aria-label="Search docs" />
+        <kbd>⌘K</kbd>
+      </div>
+
+      <button class="version" id="versionBtn" aria-haspopup="listbox" aria-expanded="false">
+        <span class="version__dot"></span>
+        <span class="version__label">Unstable</span>
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="version__menu" id="versionMenu" role="listbox">
+        <li role="option" aria-selected="true" data-version="unstable">
+          <span class="version__dot"></span>
+          <div>
+            <strong>Unstable</strong>
+            <em>Experimental — may change</em>
+          </div>
+        </li>
+        <li role="option" data-version="2025-03">
+          <span class="version__dot version__dot--stable"></span>
+          <div>
+            <strong>2025-03</strong>
+            <em>Latest stable</em>
+          </div>
+        </li>
+        <li role="option" data-version="v1">
+          <span class="version__dot version__dot--legacy"></span>
+          <div>
+            <strong>v1</strong>
+            <em>Legacy</em>
+          </div>
+        </li>
+      </ul>
+
+      <a class="iconlink" href="#" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.83-2.33 4.68-4.56 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.59.69.49A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ────────────────────────────────────────────────  LAYOUT  ──────────────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- ──────────────  LEFT NAV  ────────────── -->
+  <aside class="sidenav" aria-label="Documentation navigation">
+    <div class="sidenav__inner">
+
+      <div class="sidenav__group">
+        <div class="sidenav__group-title">Introduction</div>
+        <ul>
+          <li><a href="#">Getting Started</a></li>
+          <li><a href="#">Versioning</a></li>
+          <li><a href="#">Authentication</a></li>
+        </ul>
+      </div>
+
+      <div class="sidenav__group">
+        <div class="sidenav__group-title sidenav__group-title--expandable" data-toggle="resources">
+          <svg viewBox="0 0 12 12" width="10" height="10"><path d="m4 2.5 3.5 3.5L4 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="chev"/></svg>
+          API Resources
+        </div>
+        <ul id="resources" class="sidenav__sublist sidenav__sublist--open">
+          <li><a href="#">Abandoned Checkout</a></li>
+          <li><a href="#">Billing</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Business Rules</a></li>
+          <li><a href="#">Cart</a></li>
+          <li><a href="#">Category</a></li>
+          <li><a href="#">Checkout</a></li>
+          <li><a href="#">Checkout SDK</a></li>
+          <li><a href="#">Coupons</a></li>
+          <li><a href="#">Customer</a></li>
+          <li><a href="#">Discount</a></li>
+          <li><a href="#">Disputes</a></li>
+          <li><a href="#">Draft Order</a></li>
+          <li><a href="#">Email Templates</a></li>
+          <li><a href="#">Fulfillment Order</a></li>
+          <li><a href="#">Kit</a></li>
+          <li><a href="#">Location</a></li>
+          <li><a href="#">Metafields</a></li>
+          <li><a href="#">Order</a></li>
+          <li><a href="#">Pages</a></li>
+          <li><a href="#">Payment Option</a></li>
+          <li><a href="#">Payment Provider</a></li>
+          <li><a href="#">Product</a></li>
+          <li><a href="#">Product Image</a></li>
+          <li><a href="#">Product Variant</a></li>
+          <li><a href="#">Scripts</a></li>
+          <li><a href="#">Shipping Carrier</a></li>
+          <li><a href="#">Store</a></li>
+          <li><a href="#">Transaction</a></li>
+          <li><a href="#" class="is-current" aria-current="page">URL Redirects <span class="badge badge--new">New</span></a></li>
+          <li><a href="#">Webhook</a></li>
+        </ul>
+      </div>
+
+      <div class="sidenav__group">
+        <ul>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Utils</a></li>
+          <li><a href="#">Create Your Application</a></li>
+          <li><a href="#">CHANGELOG</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ──────────────  MAIN  ────────────── -->
+  <main class="main">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="#">api-documentation</a>
+      <span aria-hidden="true">/</span>
+      <a href="#">API Resources</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">URL Redirects</span>
+    </nav>
+
+    <div class="page-meta">
+      <span class="page-meta__version">Version: <strong>Unstable</strong></span>
+      <span class="page-meta__sep"></span>
+      <span class="page-meta__edited">Last updated <strong>May 16, 2026</strong></span>
+    </div>
+
+    <h1 class="page-title">URL <span class="serif">Redirects</span></h1>
+
+    <p class="lead">
+      Manage your store's URL redirects programmatically. This resource lets you create, read, and delete the same
+      301 redirects available in your store's admin under <em>Preferences → Advanced → SEO Redirects</em>.
+    </p>
+
+    <!-- Unstable banner -->
+    <aside class="callout callout--unstable" role="note">
+      <div class="callout__icon">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3 2.5 20h19L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <div class="callout__title">This endpoint is <span class="serif">unstable</span></div>
+        <p>The response shape and base URL may change before this resource reaches a stable version. Pin to <code>unstable</code> only for prototyping — don't ship production integrations against it.</p>
+      </div>
+    </aside>
+
+    <!-- Base URL card -->
+    <div class="base-url">
+      <div class="base-url__label">Base URL</div>
+      <code class="base-url__path"><span class="muted">https://api.tiendanube.com</span><span class="hl">/unstable</span>/{store_id}/url_redirects</code>
+      <button class="copy-btn" data-copy="https://api.tiendanube.com/unstable/{store_id}/url_redirects" aria-label="Copy base URL">
+        <svg viewBox="0 0 24 24" width="14" height="14"><rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+
+    <!-- Table of contents (inline) -->
+    <section class="toc-inline" aria-label="On this page">
+      <div class="toc-inline__title">On this page</div>
+      <ol>
+        <li><a href="#authentication">Authentication &amp; scopes</a></li>
+        <li><a href="#properties">The redirect object</a></li>
+        <li><a href="#endpoints">Endpoints
+          <ul>
+            <li><a href="#list">GET <code>/url_redirects</code></a></li>
+            <li><a href="#get-one">GET <code>/url_redirects/{id}</code></a></li>
+            <li><a href="#create">POST <code>/url_redirects</code></a></li>
+            <li><a href="#delete">DELETE <code>/url_redirects/{id}</code></a></li>
+          </ul>
+        </a></li>
+        <li><a href="#limitations">Known limitations</a></li>
+        <li><a href="#errors">Error reference</a></li>
+        <li><a href="#workflow">Full workflow example</a></li>
+      </ol>
+    </section>
+
+    <!-- ─── Authentication ─── -->
+    <section id="authentication" class="section">
+      <h2 class="section__h">Authentication &amp; scopes <a class="anchor" href="#authentication" aria-label="Direct link">¶</a></h2>
+      <p>Every request must include an OAuth access token in the <code>Authentication</code> header:</p>
+
+      <div class="code">
+        <div class="code__head"><span class="code__lang">HTTP</span><button class="copy-btn copy-btn--head" data-copy="Authentication: bearer {access_token}"><svg viewBox="0 0 24 24" width="13" height="13"><rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Copy</button></div>
+        <pre><code class="lang-http"><span class="tok-key">Authentication:</span> <span class="tok-str">bearer {access_token}</span></code></pre>
+      </div>
+
+      <p>The scope your app requests determines which operations are available:</p>
+      <table class="t">
+        <thead><tr><th style="width:40%">Operation</th><th>Required scope</th></tr></thead>
+        <tbody>
+          <tr><td><span class="m m-get">GET</span> List / Read</td><td><code>read_content</code></td></tr>
+          <tr><td><span class="m m-post">POST</span> <span class="m m-del">DELETE</span> Create / Remove</td><td><code>write_content</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ─── Properties ─── -->
+    <section id="properties" class="section">
+      <h2 class="section__h">The redirect object <a class="anchor" href="#properties">¶</a></h2>
+      <p>A <code>url_redirect</code> represents a single 301 redirect mapping. Trailing slashes are appended automatically to both <code>url_old</code> and <code>url_new</code> on save.</p>
+
+      <table class="t t--props">
+        <thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td><span class="ty">integer</span></td><td>Unique identifier of the redirect.</td></tr>
+          <tr><td><code>store_id</code></td><td><span class="ty">integer</span></td><td>ID of the store this redirect belongs to.</td></tr>
+          <tr><td><code>url_old</code></td><td><span class="ty">string</span></td><td>Source URL — the path that gets redirected. Must be a relative path within the store. <span class="hint">Trailing slash added automatically.</span></td></tr>
+          <tr><td><code>url_new</code></td><td><span class="ty">string</span></td><td>Destination URL — where requests are sent. Must be a relative path. <span class="hint">External URLs (<code>https://…</code>) are not supported.</span></td></tr>
+          <tr><td><code>created_at</code></td><td><span class="ty">string</span><span class="ty-sub">ISO 8601</span></td><td>Creation timestamp.</td></tr>
+          <tr><td><code>updated_at</code></td><td><span class="ty">string</span><span class="ty-sub">ISO 8601</span></td><td>Timestamp of the last update.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="code code--example">
+        <div class="code__head"><span class="code__lang">Example object</span><button class="copy-btn copy-btn--head" data-copy='{"id":1341649,"store_id":7309149,"url_old":"/old-products/","url_new":"/new-products/","created_at":"2026-05-16T04:46:18.000000Z","updated_at":"2026-05-16T04:46:18.000000Z"}'><svg viewBox="0 0 24 24" width="13" height="13"><rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Copy</button></div>
+        <pre><code class="lang-json" data-json>{
+  "id": 1341649,
+  "store_id": 7309149,
+  "url_old": "/old-products/",
+  "url_new": "/new-products/",
+  "created_at": "2026-05-16T04:46:18.000000Z",
+  "updated_at": "2026-05-16T04:46:18.000000Z"
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ─── Endpoints ─── -->
+    <section id="endpoints" class="section">
+      <h2 class="section__h">Endpoints <a class="anchor" href="#endpoints">¶</a></h2>
+
+      <!-- ── GET list ── -->
+      <article id="list" class="endpoint">
+        <header class="endpoint__head">
+          <span class="m m-get">GET</span>
+          <code class="endpoint__path">/url_redirects</code>
+          <span class="endpoint__title">List all redirects</span>
+        </header>
+        <p>Returns every URL redirect configured for the store. If none exist, returns an empty array <code>[]</code>.</p>
+        <div class="endpoint__meta">
+          <span class="kvp"><b>Scope</b> <code>read_content</code></span>
+          <span class="kvp"><b>Parameters</b> <em>none</em></span>
+        </div>
+
+        <h4 class="resp-h">Response codes</h4>
+        <table class="t t--codes">
+          <tbody>
+            <tr><td><span class="status status--200">200</span></td><td><b>OK</b> · array of redirect objects</td></tr>
+            <tr><td><span class="status status--500">500</span></td><td><b>Internal Server Error</b> · unexpected server error</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code">
+          <div class="code__head"><span class="code__lang">200 OK · application/json</span><button class="copy-btn copy-btn--head" data-copy-target="list-resp"><svg viewBox="0 0 24 24" width="13" height="13"><rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Copy</button></div>
+<pre id="list-resp"><code class="lang-json" data-json>[
+  {
+    "id": 1341651,
+    "store_id": 7309149,
+    "url_old": "/productos-antiguos/",
+    "url_new": "/productos/",
+    "created_at": "2026-05-16T04:49:12.000000Z",
+    "updated_at": "2026-05-16T04:49:12.000000Z"
+  },
+  {
+    "id": 1341652,
+    "store_id": 7309149,
+    "url_old": "/blog-viejo/",
+    "url_new": "/blog/",
+    "created_at": "2026-05-16T04:49:12.000000Z",
+    "updated_at": "2026-05-16T04:49:12.000000Z"
+  }
+]</code></pre>
+        </div>
+      </article>
+
+      <!-- ── GET by id ── -->
+      <article id="get-one" class="endpoint">
+        <header class="endpoint__head">
+          <span class="m m-get">GET</span>
+          <code class="endpoint__path">/url_redirects/<span class="param">{id}</span></code>
+          <span class="endpoint__title">Retrieve a single redirect</span>
+        </header>
+        <p>Returns a single redirect by its numeric ID.</p>
+
+        <h4 class="resp-h">Path parameters</h4>
+        <table class="t t--params">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td><span class="ty">integer</span></td><td><span class="req">Yes</span></td><td>Numeric ID of the redirect.</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="resp-h">Response codes</h4>
+        <table class="t t--codes">
+          <tbody>
+            <tr><td><span class="status status--200">200</span></td><td><b>OK</b> · the redirect object</td></tr>
+            <tr><td><span class="status status--404">404</span></td><td><b>Not Found</b> · no redirect exists with that ID</td></tr>
+            <tr><td><span class="status status--500">500</span></td><td><b>Internal Server Error</b></td></tr>
+          </tbody>
+        </table>
+
+        <div class="code">
+          <div class="code__head"><span class="code__lang">200 OK · application/json</span><button class="copy-btn copy-btn--head" data-copy-target="get-one-resp"><svg viewBox="0 0 24 24" width="13" height="13"><rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Copy</button></div>
+<pre id="get-one-resp"><code class="lang-json" data-json>{
+  "id": 1341651,
+  "store_id": 7309149,
+  "url_old": "/productos-antiguos/",
+  "url_new": "/productos/",
+  "created_at": "2026-05-16T04:49:12.000000Z",
+  "updated_at": "2026-05-16T04:49:12.000000Z"
+}</code></pre>
+        </div>
+      </article>
+
+      <!-- ── POST ── -->
+      <article id="create" class="endpoint">
+        <header class="endpoint__head">
+          <span class="m m-post">POST</span>
+          <code class="endpoint__path">/url_redirects</code>
+          <span class="endpoint__title">Create a redirect</span>
+        </header>
+        <p>Creates a new URL redirect for the store. Both URLs must be relative paths; trailing slashes are appended automatically.</p>
+
+        <h4 class="resp-h">Request body</h4>
+        <table class="t t--params">
+          <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>url_old</code></td><td><span class="ty">string</span></td><td><span class="req">Yes</span></td><td>Source URL to redirect from (e.g. <code>/old-page</code>).</td></tr>
+            <tr><td><code>url_new</code></td><td><span class="ty">string</span></td><td><span class="req">Yes</span></td><td>Destination URL to redirect to (e.g. <code>/new-page</code>).</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code">
+          <div class="code__head"><span class="code__lang">Request body</span><button class="copy-btn copy-btn--head" data-copy-target="create-req"><svg viewBox="0 0 24 24" width="13" height="13"><rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Copy</button></div>
+<pre id="create-req"><code class="lang-json" data-json>{
+  "url_old": "/productos-antiguos",
+  "url_new": "/productos"
+}</code></pre>
+        </div>
+
+        <h4 class="resp-h">Response codes</h4>
+        <table class="t t--codes">
+          <tbody>
+            <tr><td><span class="status status--201">201</span></td><td><b>Created</b> · the newly created redirect object</td></tr>
+            <tr><td><span class="status status--400">400</span></td><td><b>Bad Request</b> · missing <code>url_old</code> or <code>url_new</code></td></tr>
+            <tr><td><span class="status status--500">500</span></td><td><b>Internal Server Error</b></td></tr>
+          </tbody>
+        </table>
+
+        <div class="code">
+          <div class="code__head"><span class="code__lang">201 Created · application/json</span><button class="copy-btn copy-btn--head" data-copy-target="create-resp"><svg viewBox="0 0 24 24" width="13" height="13"><rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Copy</button></div>
+<pre id="create-resp"><code class="lang-json" data-json>{
+  "id": 1341651,
+  "store_id": 7309149,
+  "url_old": "/productos-antiguos/",
+  "url_new": "/productos/",
+  "created_at": "2026-05-16T04:49:12.000000Z",
+  "updated_at": "2026-05-16T04:49:12.000000Z"
+}</code></pre>
+        </div>
+      </article>
+
+      <!-- ── DELETE ── -->
+      <article id="delete" class="endpoint">
+        <header class="endpoint__head">
+          <span class="m m-del">DELETE</span>
+          <code class="endpoint__path">/url_redirects/<span class="param">{id}</span></code>
+          <span class="endpoint__title">Delete a redirect</span>
+        </header>
+        <p>Permanently deletes a redirect. You can only delete redirects that belong to your own store.</p>
+
+        <h4 class="resp-h">Path parameters</h4>
+        <table class="t t--params">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td><span class="ty">integer</span></td><td><span class="req">Yes</span></td><td>ID of the redirect to delete.</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="resp-h">Response codes</h4>
+        <table class="t t--codes">
+          <tbody>
+            <tr><td><span class="status status--204">204</span></td><td><b>No Content</b> · deleted successfully — response body is empty</td></tr>
+            <tr><td><span class="status status--404">404</span></td><td><b>Not Found</b> · no such redirect, or it belongs to a different store</td></tr>
+            <tr><td><span class="status status--500">500</span></td><td><b>Internal Server Error</b></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+    </section>
+
+    <!-- ─── Known limitations ─── -->
+    <section id="limitations" class="section">
+      <h2 class="section__h">Known limitations <a class="anchor" href="#limitations">¶</a></h2>
+      <p>A few quirks specific to <code>unstable</code> you should know about before you ship:</p>
+
+      <table class="t t--limits">
+        <thead><tr><th>Endpoint</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><span class="m m-get">GET</span> <code>/url_redirects</code></td><td><span class="pill pill--ok">Available</span></td><td>—</td></tr>
+          <tr><td><span class="m m-get">GET</span> <code>/url_redirects/{id}</code></td><td><span class="pill pill--ok">Available</span></td><td>—</td></tr>
+          <tr><td><span class="m m-post">POST</span> <code>/url_redirects</code></td><td><span class="pill pill--ok">Available</span></td><td>—</td></tr>
+          <tr><td><span class="m m-del">DELETE</span> <code>/url_redirects/{id}</code></td><td><span class="pill pill--ok">Available</span></td><td>—</td></tr>
+          <tr><td><span class="m m-put">PUT</span> <code>/url_redirects/{id}</code></td><td><span class="pill pill--warn">Not available</span></td><td>Returns <code>405 Method Not Allowed</code>. To update a redirect, delete it and create a new one.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout--note">
+        <div class="callout__icon">
+          <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4.5M12 16.2v.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="callout__title">URL restrictions</div>
+          <ul>
+            <li>Both <code>url_old</code> and <code>url_new</code> must be <strong>relative paths</strong> (e.g. <code>/my-page</code>).</li>
+            <li>External URLs (e.g. <code>https://example.com</code>) are <strong>silently truncated to <code>//</code></strong> — no error is returned, but the redirect will not work as intended. Validate on your side.</li>
+            <li>Trailing slashes are appended automatically; <code>/foo</code> is stored as <code>/foo/</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Error reference ─── -->
+    <section id="errors" class="section">
+      <h2 class="section__h">Error reference <a class="anchor" href="#errors">¶</a></h2>
+      <table class="t t--codes t--errors">
+        <thead><tr><th style="width:140px">Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><span class="status status--400">400</span></td><td><b>Bad Request</b> — missing required fields in the request body.</td></tr>
+          <tr><td><span class="status status--404">404</span></td><td><b>Not Found</b> — the requested redirect does not exist.</td></tr>
+          <tr><td><span class="status status--405">405</span></td><td><b>Method Not Allowed</b> — the HTTP method is not supported for this endpoint.</td></tr>
+          <tr><td><span class="status status--500">500</span></td><td><b>Internal Server Error</b> — unexpected server error.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ─── Full workflow ─── -->
+    <section id="workflow" class="section">
+      <h2 class="section__h">Full workflow example <a class="anchor" href="#workflow">¶</a></h2>
+      <p>A complete create → list → fetch → delete cycle using <code>curl</code>. Replace <code>{store_id}</code>, <code>{access_token}</code> and <code>{id}</code> with your real values.</p>
+
+      <div class="code code--shell">
+        <div class="code__head">
+          <div class="code__tabs">
+            <button class="code__tab is-active" data-tab="curl">cURL</button>
+            <button class="code__tab" data-tab="js">JavaScript</button>
+            <button class="code__tab" data-tab="ruby">Ruby</button>
+          </div>
+          <button class="copy-btn copy-btn--head" data-copy-target="full-curl"><svg viewBox="0 0 24 24" width="13" height="13"><rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Copy</button>
+        </div>
+<pre id="full-curl" class="code__body is-active" data-tab-body="curl"><code class="lang-bash"><span class="tok-cm"># 1. Create a redirect</span>
+<span class="tok-fn">curl</span> -X POST <span class="tok-str">"https://api.tiendanube.com/unstable/{store_id}/url_redirects"</span> \
+  -H <span class="tok-str">"Authentication: bearer {access_token}"</span> \
+  -H <span class="tok-str">"Content-Type: application/json"</span> \
+  -d <span class="tok-str">'{"url_old": "/old-page", "url_new": "/new-page"}'</span>
+
+<span class="tok-cm"># 2. List all redirects</span>
+<span class="tok-fn">curl</span> <span class="tok-str">"https://api.tiendanube.com/unstable/{store_id}/url_redirects"</span> \
+  -H <span class="tok-str">"Authentication: bearer {access_token}"</span>
+
+<span class="tok-cm"># 3. Get a specific redirect</span>
+<span class="tok-fn">curl</span> <span class="tok-str">"https://api.tiendanube.com/unstable/{store_id}/url_redirects/{id}"</span> \
+  -H <span class="tok-str">"Authentication: bearer {access_token}"</span>
+
+<span class="tok-cm"># 4. Delete a redirect</span>
+<span class="tok-fn">curl</span> -X DELETE <span class="tok-str">"https://api.tiendanube.com/unstable/{store_id}/url_redirects/{id}"</span> \
+  -H <span class="tok-str">"Authentication: bearer {access_token}"</span></code></pre>
+
+<pre class="code__body" data-tab-body="js"><code class="lang-js"><span class="tok-kw">const</span> base <span class="tok-op">=</span> <span class="tok-str">`https://api.tiendanube.com/unstable/<span class="tok-itp">${storeId}</span>/url_redirects`</span>;
+<span class="tok-kw">const</span> headers <span class="tok-op">=</span> {
+  <span class="tok-key">Authentication</span>: <span class="tok-str">`bearer <span class="tok-itp">${accessToken}</span>`</span>,
+  <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span>,
+};
+
+<span class="tok-cm">// Create</span>
+<span class="tok-kw">const</span> created <span class="tok-op">=</span> <span class="tok-kw">await</span> fetch(base, {
+  method: <span class="tok-str">'POST'</span>, headers,
+  body: <span class="tok-fn">JSON</span>.stringify({ url_old: <span class="tok-str">'/old-page'</span>, url_new: <span class="tok-str">'/new-page'</span> }),
+}).then(r <span class="tok-op">=&gt;</span> r.json());
+
+<span class="tok-cm">// List</span>
+<span class="tok-kw">const</span> all <span class="tok-op">=</span> <span class="tok-kw">await</span> fetch(base, { headers }).then(r <span class="tok-op">=&gt;</span> r.json());
+
+<span class="tok-cm">// Delete</span>
+<span class="tok-kw">await</span> fetch(<span class="tok-str">`<span class="tok-itp">${base}</span>/<span class="tok-itp">${created.id}</span>`</span>, { method: <span class="tok-str">'DELETE'</span>, headers });</code></pre>
+
+<pre class="code__body" data-tab-body="ruby"><code class="lang-rb">require <span class="tok-str">'net/http'</span>
+require <span class="tok-str">'json'</span>
+
+base    <span class="tok-op">=</span> URI(<span class="tok-str">"https://api.tiendanube.com/unstable/#{store_id}/url_redirects"</span>)
+headers <span class="tok-op">=</span> { <span class="tok-str">"Authentication"</span> <span class="tok-op">=&gt;</span> <span class="tok-str">"bearer #{access_token}"</span>, <span class="tok-str">"Content-Type"</span> <span class="tok-op">=&gt;</span> <span class="tok-str">"application/json"</span> }
+
+<span class="tok-cm"># Create</span>
+created <span class="tok-op">=</span> Net::HTTP.post(base, { url_old: <span class="tok-str">"/old-page"</span>, url_new: <span class="tok-str">"/new-page"</span> }.to_json, headers)
+
+<span class="tok-cm"># List</span>
+all <span class="tok-op">=</span> Net::HTTP.get_response(base, headers)
+
+<span class="tok-cm"># Delete</span>
+Net::HTTP.start(base.host, base.port, use_ssl: true) <span class="tok-kw">do</span> |http|
+  http.delete(<span class="tok-str">"#{base.path}/#{id}"</span>, headers)
+<span class="tok-kw">end</span></code></pre>
+      </div>
+    </section>
+
+    <!-- Footer nav -->
+    <nav class="pager" aria-label="Resource pagination">
+      <a class="pager__prev" href="#">
+        <span class="pager__dir">← Previous</span>
+        <span class="pager__title">Transaction</span>
+      </a>
+      <a class="pager__next" href="#">
+        <span class="pager__dir">Next →</span>
+        <span class="pager__title">Webhook</span>
+      </a>
+    </nav>
+
+    <footer class="page-foot">
+      <div class="page-foot__edit">
+        <a href="#">Edit this page on GitHub</a>
+      </div>
+      <div class="page-foot__copy">
+        © 2026 Nuvemshop · Brand Design Guidelines v1.0
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ──────────────  RIGHT TOC  ────────────── -->
+  <aside class="toc" aria-label="On this page">
+    <div class="toc__title">On this page</div>
+    <ul id="tocList">
+      <li><a href="#authentication">Authentication &amp; scopes</a></li>
+      <li><a href="#properties">The redirect object</a></li>
+      <li><a href="#endpoints">Endpoints</a>
+        <ul>
+          <li><a href="#list">List all redirects</a></li>
+          <li><a href="#get-one">Retrieve a single redirect</a></li>
+          <li><a href="#create">Create a redirect</a></li>
+          <li><a href="#delete">Delete a redirect</a></li>
+        </ul>
+      </li>
+      <li><a href="#limitations">Known limitations</a></li>
+      <li><a href="#errors">Error reference</a></li>
+      <li><a href="#workflow">Full workflow example</a></li>
+    </ul>
+
+    <div class="toc__feedback">
+      <div class="toc__feedback-title">Was this page helpful?</div>
+      <div class="toc__feedback-btns">
+        <button aria-label="Yes">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 11V20H4v-9h3Zm3 9h7.3a2 2 0 0 0 1.97-1.65l1.2-6.5A2 2 0 0 0 18.5 9.5h-4l.6-3a2 2 0 0 0-1.55-2.37L13 4l-3 7v9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Yes
+        </button>
+        <button aria-label="No">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M17 13V4h3v9h-3Zm-3-9H6.7A2 2 0 0 0 4.73 5.65l-1.2 6.5A2 2 0 0 0 5.5 14.5h4l-.6 3a2 2 0 0 0 1.55 2.37L11 20l3-7V4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          No
+        </button>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Toast for copy -->
+<div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+<script src="docs.js"></script>
+</body>
+</html>
