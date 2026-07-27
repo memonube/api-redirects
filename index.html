@@ -77,6 +77,7 @@
         </a></li>
         <li><a href="#limitations">Known limitations</a></li>
         <li><a href="#errors">Error reference</a></li>
+        <li><a href="#rate-limiting">Rate limiting</a></li>
         <li><a href="#workflow">Full workflow example</a></li>
       </ol>
     </section>
@@ -335,9 +336,33 @@
           <tr><td><span class="status status--400">400</span></td><td><b>Bad Request</b> — missing required fields in the request body.</td></tr>
           <tr><td><span class="status status--404">404</span></td><td><b>Not Found</b> — the requested redirect does not exist.</td></tr>
           <tr><td><span class="status status--405">405</span></td><td><b>Method Not Allowed</b> — the HTTP method is not supported for this endpoint.</td></tr>
+          <tr><td><span class="status status--429">429</span></td><td><b>Too Many Requests</b> — rate limit exceeded. See <a href="#rate-limiting">Rate limiting</a>.</td></tr>
           <tr><td><span class="status status--500">500</span></td><td><b>Internal Server Error</b> — unexpected server error.</td></tr>
         </tbody>
       </table>
+    </section>
+
+    <!-- ─── Rate limiting ─── -->
+    <section id="rate-limiting" class="section">
+      <h2 class="section__h">Rate limiting <a class="anchor" href="#rate-limiting" aria-label="Direct link">¶</a></h2>
+      <p>This endpoint is subject to the global API rate limit, which applies a <b>leaky bucket</b> algorithm shared across all API resources per <code>(store, app)</code> pair.</p>
+      <ul>
+        <li><b>Bucket size:</b> <code>40</code> requests</li>
+        <li><b>Leak rate:</b> <code>2</code> requests per second</li>
+        <li><b>Burst:</b> up to <code>40</code> requests, then sustained <code>2</code> req/s</li>
+      </ul>
+      <p>Every response includes these headers so clients can pace themselves:</p>
+      <table class="t t--codes">
+        <thead><tr><th style="width:200px">Header</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>x-rate-limit-limit</code></td><td>Total requests that can fit in the bucket (<code>40</code>)</td></tr>
+          <tr><td><code>x-rate-limit-remaining</code></td><td>Remaining requests before the bucket is full</td></tr>
+          <tr><td><code>x-rate-limit-reset</code></td><td>Milliseconds until the bucket is completely empty</td></tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p><b>Note:</b> the <code>429</code> response does <b>not</b> include a <code>Retry-After</code> header. Read <code>x-rate-limit-reset</code> (milliseconds) to compute the backoff duration.</p>
+      </blockquote>
     </section>
 
     <!-- ─── Full workflow ─── -->
@@ -448,6 +473,7 @@ Net::HTTP.start(base.host, base.port, use_ssl: true) <span class="tok-kw">do</sp
       </li>
       <li><a href="#limitations">Known limitations</a></li>
       <li><a href="#errors">Error reference</a></li>
+      <li><a href="#rate-limiting">Rate limiting</a></li>
       <li><a href="#workflow">Full workflow example</a></li>
     </ul>
 

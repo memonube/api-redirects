@@ -204,7 +204,31 @@ Permanently deletes a redirect. You can only delete redirects that belong to you
 | `400 Bad Request` | Missing required fields in the request body |
 | `404 Not Found` | The requested redirect does not exist |
 | `405 Method Not Allowed` | The HTTP method is not supported for this endpoint |
+| `429 Too Many Requests` | Rate limit exceeded — see [Rate limiting](#rate-limiting) |
 | `500 Internal Server Error` | Unexpected server error |
+
+---
+
+## Rate limiting
+
+This endpoint is subject to the global API rate limit, which applies a
+**leaky bucket** algorithm shared across all API resources per
+`(store, app)` pair.
+
+- **Bucket size:** `40` requests
+- **Leak rate:** `2` requests per second
+- **Burst:** up to `40` requests, then sustained `2` req/s
+
+Every response includes these headers so clients can pace themselves:
+
+| Header | Description |
+|--------|-------------|
+| `x-rate-limit-limit` | Total requests that can fit in the bucket (`40`) |
+| `x-rate-limit-remaining` | Remaining requests before the bucket is full |
+| `x-rate-limit-reset` | Milliseconds until the bucket is completely empty |
+
+> **Note:** the `429` response does **not** include a `Retry-After` header.
+> Read `x-rate-limit-reset` (milliseconds) to compute the backoff duration.
 
 ---
 

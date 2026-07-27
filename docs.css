@@ -550,6 +550,7 @@ code, pre { font-family: var(--ns-font-mono); font-size: 13px; }
 .status--400 { background: rgba(244,220,24,.22); color: #8a6d00; }
 .status--404 { background: rgba(195,53,93,.10); color: var(--ns-pink); }
 .status--405 { background: rgba(255,122,39,.12); color: #b8520f; }
+.status--429 { background: rgba(255,122,39,.12); color: #b8520f; }
 .status--500 { background: rgba(195,53,93,.10); color: var(--ns-pink); }
 
 .t--codes tbody td:first-child { width: 110px; text-align: left; }
